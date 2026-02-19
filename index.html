@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone Shop</title>
+
+<style>
+:root {
+    --main-color: #6c5ce7;
+    --bg-color: #1e1e2f;
+    --card-color: #2c2c3e;
+    --text-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* NAVBAR */
+nav {
+    background: var(--card-color);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    color: var(--main-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav ul li:hover {
+    color: var(--main-color);
+}
+
+/* BUTTON */
+button {
+    background: var(--main-color);
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: var(--main-color);
+    transform: scale(1.05);
+}
+
+/* PAGES */
+.page {
+    display: none;
+    padding: 40px;
+}
+
+.active {
+    display: block;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-color);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* FORM */
+form {
+    max-width: 400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* PROFILE */
+.profile-box {
+    background: var(--card-color);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+}
+
+.profile-box img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--card-color);
+    margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <h1>GameZone</h1>
+    <ul>
+        <li onclick="showPage('home')">Home</li>
+        <li onclick="showPage('cart')">Cart</li>
+        <li onclick="showPage('profile')">Profile</li>
+        <li onclick="showPage('login')">Login</li>
+        <li onclick="showPage('signup')">Sign Up</li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+    <h2>Popular Games</h2>
+    <div class="products" id="productList"></div>
+</div>
+
+<!-- CART -->
+<div id="cart" class="page">
+    <h2>Your Cart</h2>
+    <ul id="cartItems"></ul>
+    <br>
+    <button onclick="showPage('payment')">Proceed to Payment</button>
+</div>
+
+<!-- PAYMENT -->
+<div id="payment" class="page">
+    <h2>Fake Payment</h2>
+    <form onsubmit="fakePay(event)">
+        <input type="text" placeholder="Card Number" required>
+        <input type="text" placeholder="Name on Card" required>
+        <input type="text" placeholder="Expiry Date" required>
+        <input type="text" placeholder="CVV" required>
+        <button type="submit">Pay Now</button>
+    </form>
+    <p id="paymentMessage"></p>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="page">
+    <div class="profile-box">
+        <img id="profilePic" src="https://picsum.photos/200" alt="Profile Picture">
+        <input type="file" onchange="changeProfilePic(event)">
+        <h2>Gamer</h2>
+        <p>Email: gamer@email.com</p>
+    </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page">
+    <h2>Login</h2>
+    <form>
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="page">
+    <h2>Sign Up</h2>
+    <form>
+        <input type="text" placeholder="Username">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button type="submit">Create Account</button>
+    </form>
+</div>
+
+<footer>
+    <h3>About Us</h3>
+    <p>Welcome to GameZone — your ultimate gaming shop experience.</p>
+    <p>Made with ❤️ by Luka</p>
+</footer>
+
+<script>
+const games = [
+    {name: "Cyber War", price: "$49", desc: "Futuristic shooting adventure", img: "https://picsum.photos/200/150?1"},
+    {name: "Speed Racer", price: "$39", desc: "High speed racing action", img: "https://picsum.photos/200/150?2"},
+    {name: "Battle Arena", price: "$59", desc: "Multiplayer combat arena", img: "https://picsum.photos/200/150?3"},
+    {name: "Space Mission", price: "$29", desc: "Explore the galaxy missions", img: "https://picsum.photos/200/150?4"}
+];
+
+const productList = document.getElementById("productList");
+const cartItems = document.getElementById("cartItems");
+
+games.forEach((game, index) => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.innerHTML = `
+        <img src="${game.img}">
+        <h3>${game.name}</h3>
+        <p>${game.price}</p>
+        <p id="desc-${index}">${game.desc}</p>
+        <button onclick="editDesc(${index})">Edit Description</button>
+        <button onclick="addToCart('${game.name}')">Add to Cart</button>
+    `;
+    productList.appendChild(card);
+});
+
+function editDesc(index) {
+    const newDesc = prompt("Enter new description:");
+    if(newDesc) {
+        document.getElementById("desc-" + index).innerText = newDesc;
+    }
+}
+
+function addToCart(name) {
+    const li = document.createElement("li");
+    li.textContent = name;
+    cartItems.appendChild(li);
+}
+
+function fakePay(event) {
+    event.preventDefault();
+    document.getElementById("paymentMessage").innerText = "✅ Payment Successful! (Fake Payment)";
+}
+
+function changeProfilePic(event) {
+    const reader = new FileReader();
+    reader.onload = function(){
+        document.getElementById("profilePic").src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+    document.getElementById(pageId).classList.add("active");
+}
+</script>
+
+</body>
+</html>
